@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Test desktop</title>
+<!-- An invented desktop: it stands in for the screen in the app test and in the pictures of the README. -->
+<style>
+* { box-sizing: border-box; }
+body { margin: 0; height: 100vh; overflow: hidden; font: 15px/1.6 "Segoe UI", sans-serif; color: #24292f;
+  background: linear-gradient(#8ec5e8, #cfe6ef 62%, #7fb08a 62.3%, #4d8a63); }
+.window { position: absolute; background: #fff; border: 1px solid #9aa3ad; border-radius: 8px; overflow: hidden;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, .28); }
+.window > header { background: #e9edf2; padding: 5px 14px; font-size: 13px; color: #44505c; }
+.window > main { padding: 12px 22px; }
+h1 { font-size: 27px; line-height: 1.25; margin: 4px 0 8px; } h2 { font-size: 18px; margin: 12px 0 4px; } p { margin: 0 0 8px; }
+.dark { background: #1e232b; color: #d5dce5; border-color: #0e1116; } .dark > header { background: #2b323d; color: #b9c3cf; }
+.dark main { font: 14px/1.75 Consolas, monospace; } .dark i { font-style: normal; color: #7ec699; } .dark b { font-weight: 400; color: #f0a45d; }
+.files { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 6px; text-align: center; font-size: 13px; }
+.icon { display: block; width: 46px; height: 46px; margin: 0 auto 4px; border-radius: 10px; color: #fff; font: 700 23px/46px "Segoe UI"; }
+#bar { position: absolute; left: 0; right: 0; bottom: 0; height: 48px; background: #20262e; display: flex; gap: 14px; align-items: center;
+  justify-content: center; } #bar .icon { width: 32px; height: 32px; margin: 0; font-size: 16px; line-height: 32px; border-radius: 7px; text-align: center; }
+</style></head><body>
+<section class="window" id="letter" style="left:4%;top:29%;width:42%;height:57%"><header>Letter to the garden club</header><main>
+  <h1>The plan for spring</h1>
+  <p>We start next to the old wall. Every word on this page is something that a fighter can stand on, tear off or throw.</p>
+  <h2>First the roses</h2>
+  <p>They need the most light, so they go to the south side. The path stays, and the bench moves under the tree.</p>
+  <h2>Then the pond</h2>
+  <p>It is small, but three frogs live there already.</p></main></section>
+<section class="window dark" id="editor" style="left:50%;top:23%;width:30%;height:37%"><header>clock.js</header><main>
+  <i>// a clock for the kitchen</i><br><b>const</b> now = <b>new</b> Date();<br><b>let</b> hour = now.getHours();<br>
+  <b>if</b> (hour &gt; 12) hour = hour - 12;<br><b>for</b> (<b>let</b> i = 0; i &lt; hour; i++)<br>&nbsp; &nbsp; ring(bell, loud);<br>show(hour, minutes);</main></section>
+<section class="window" id="files" style="left:62%;top:65%;width:35%;height:23%"><header>Holiday pictures</header><main class="files">
+  <div><span class="icon" style="background:#e5484d">A</span>Album</div><div><span class="icon" style="background:#f5a623">B</span>Beach</div>
+  <div><span class="icon" style="background:#30a46c">C</span>Castle</div><div><span class="icon" style="background:#8e4ec6">D</span>Dunes</div></main></section>
+<footer id="bar"><span class="icon" style="background:#3b82f6">S</span><span class="icon" style="background:#f5a623">M</span>
+  <span class="icon" style="background:#30a46c">T</span><span class="icon" style="background:#e5484d">P</span><span class="icon" style="background:#6b7480">K</span></footer>
+<script>
+// the windows from front to back, as the helper would report them
+const windows = () => ['files', 'editor', 'letter'].map((id, i) => {
+  const r = document.getElementById(id).getBoundingClientRect();
+  return { id: i + 1, x: r.x, y: r.y, w: r.width, h: r.height };
+});
+</script>
+</body></html>
