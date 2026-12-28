@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8"><title>Ink Brawl</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'">
+<link rel="stylesheet" href="game.css">
+</head><body>
+<canvas id="c"></canvas>
+<div id="menu">
+  <h1>Ink Brawl</h1><p id="sub"></p>
+  <div class="row" id="play">
+    <button id="resume" hidden>Resume</button>
+    <button data-mode="1">1 player</button><button data-mode="2">2 players</button><button data-mode="0">Watch a fight</button>
+  </div>
+  <div class="row small" id="level"><span>Computer:</span>
+    <button data-level="0">Easy</button><button data-level="1">Medium</button><button data-level="2">Hard</button>
+    <span>Weather:</span><button data-w="0">Calm</button><button data-w="1">Breezy</button><button data-w="2">Windy</button></div>
+  <div class="row" id="looks">
+    <div class="pick"><canvas id="pv0"></canvas><div class="row small"><button data-cos="0" data-d="-1" aria-label="Previous outfit">&#9664;</button><span id="cn0" class="cn"></span><button data-cos="0" data-d="1" aria-label="Next outfit">&#9654;</button></div></div>
+    <div class="pick"><canvas id="pv1"></canvas><div class="row small"><button data-cos="1" data-d="-1" aria-label="Previous outfit">&#9664;</button><span id="cn1" class="cn"></span><button data-cos="1" data-d="1" aria-label="Next outfit">&#9654;</button></div></div>
+  </div>
+  <table id="help" hidden>
+    <tr><th></th><th>Player 1</th><th>Player 2</th></tr>
+    <tr><td>Move, jump, block</td><td><kbd>A</kbd> <kbd>D</kbd>, <kbd>W</kbd>, <kbd>S</kbd></td><td>Arrow keys</td></tr>
+    <tr><td>Attack, heavy attack</td><td><kbd>F</kbd>, <kbd>G</kbd></td><td><kbd>,</kbd>, <kbd>.</kbd></td></tr>
+    <tr><td>Energy: tap for a ball, hold for the beam</td><td><kbd>H</kbd></td><td><kbd>/</kbd></td></tr>
+    <tr><td>Change power colour (blue, fire, ice, void, thunder): hold energy, tap weapon key</td><td><kbd>H</kbd> + <kbd>Q</kbd></td><td><kbd>/</kbd> + <kbd>L</kbd></td></tr>
+    <tr><td>Lightning from the sky (block + energy)</td><td><kbd>S</kbd> + <kbd>H</kbd></td><td><kbd>&darr;</kbd> + <kbd>/</kbd></td></tr>
+    <tr><td>Change weapon</td><td><kbd>Q</kbd> or <kbd>1</kbd>&ndash;<kbd>9</kbd></td><td><kbd>L</kbd></td></tr>
+    <tr><td>Rope (up and down to climb, press again to leap)</td><td><kbd>E</kbd></td><td><kbd>K</kbd></td></tr>
+    <tr><td>Dash</td><td><kbd>Space</kbd></td><td><kbd>Enter</kbd></td></tr>
+    <tr><td>Cannon: place it, then attack next to it to fire</td><td colspan="2">weapon 8</td></tr>
+    <tr><td>Tank: drive, attack = shell, hold heavy = gun, jump = get out</td><td colspan="2">weapon 9</td></tr>
+    <tr><td>Desktop: grab the blue-boxed thing (hold up, down or a side to choose), again to throw</td><td><kbd>R</kbd></td><td><kbd>J</kbd></td></tr>
+    <tr><td>Hang: hold jump under an edge. Sides move, jump climbs, down drops</td><td>hold <kbd>W</kbd></td><td>hold <kbd>&uarr;</kbd></td></tr>
+    <tr><td>Desktop: drag words, icons and fighters</td><td colspan="2">mouse</td></tr>
+    <tr><td>Break out to the desktop, and back</td><td colspan="2"><kbd>F9</kbd></td></tr>
+  </table>
+  <div class="row small"><button id="keys">Controls</button><button id="sound">Sound on</button><button id="live"></button></div>
+</div>
+<!-- plain scripts that share one scope; the order matters. The tests run all of them without game.js -->
+<script src="audio.js"></script>
+<script src="fx.js"></script>
+<script src="fighter.js"></script>
+<script src="nature.js"></script>
+<script src="elements.js"></script>
+<script src="costume.js"></script>
+<script src="style.js"></script>
+<script src="arsenal.js"></script>
+<script src="ai.js"></script>
+<script src="hang.js"></script>
+<script src="finder.js"></script>
+<script src="live.js"></script>
+<script src="world.js"></script>
+<script src="game.js"></script>
+</body></html>

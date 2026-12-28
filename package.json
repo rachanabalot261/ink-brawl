@@ -1,0 +1,25 @@
+{
+  "name": "ink-brawl",
+  "productName": "Ink Brawl",
+  "version": "1.0.0",
+  "description": "A stick-figure fighting game for Windows that can also be played on top of the open windows",
+  "private": true,
+  "license": "MIT",
+  "author": "Rachana Balot",
+  "main": "app/main.js",
+  "scripts": {
+    "start": "electron .",
+    "test": "node --test \"test/*.test.js\"",
+    "test:app": "electron test/app/check.js",
+    "bench": "electron tools/bench.js",
+    "pictures": "electron tools/pictures.js",
+    "package": "node tools/package.mjs"
+  },
+  "engines": {
+    "node": ">=22.12"
+  },
+  "devDependencies": {
+    "@electron/packager": "^20.3.1",
+    "electron": "^45.8.1"
+  }
+}

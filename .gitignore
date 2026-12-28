@@ -1,0 +1,8 @@
+# installed and built things
+node_modules/
+dist/
+.venv/
+__pycache__/
+
+# profiles of the game (from source and in the tests), recorded frames, downloads
+data/
